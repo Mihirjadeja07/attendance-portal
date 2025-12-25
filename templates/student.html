@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg,#74ebd5,#9face6);
+            margin: 0;
+        }
+        .box {
+            background:white;
+            width:600px;
+            margin:40px auto;
+            padding:30px;
+            border-radius:10px;
+            text-align:center;
+        }
+        a { text-decoration:none; color:#333; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Your Attendance</h2>
+
+    <h3>Attendance Percentage: {{ percent }}%</h3>
+
+    <canvas id="chart"></canvas>
+
+    <p>
+        Present: {{ present }} |
+        Absent: {{ absent }} |
+        Total: {{ total }}
+    </p>
+
+    <a href="/logout">Logout</a>
+</div>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "pie",
+    data: {
+        labels: ["Present", "Absent"],
+        datasets: [{
+            data: [{{ present }}, {{ absent }}]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg,#74ebd5,#9face6);
+            margin: 0;
+        }
+        .nav {
+            background:#333;
+            color:white;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+        }
+        .box {
+            background:white;
+            width:900px;
+            margin:30px auto;
+            padding:30px;
+            border-radius:10px;
+        }
+        input, select, button {
+            padding:10px;
+            margin:5px;
+        }
+        button {
+            background:#4CAF50;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <div>Admin Dashboard</div>
+    <div>
+        <a href="/export" style="color:white;">Export Excel</a> |
+        <a href="/logout" style="color:white;">Logout</a>
+    </div>
+</div>
+
+<div class="box">
+    <h2>Mark Attendance</h2>
+
+    <form method="post">
+        <input type="email" name="email" placeholder="Student Email" required>
+        <select name="status">
+            <option>Present</option>
+            <option>Absent</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+
+    <h3>Attendance Analytics</h3>
+    <canvas id="chart"></canvas>
+
+    <p><b>Total Students:</b> {{ total_students }}</p>
+</div>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: ["Present", "Absent"],
+        datasets: [{
+            label: "Attendance Count",
+            data: [{{ present }}, {{ absent }}]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
